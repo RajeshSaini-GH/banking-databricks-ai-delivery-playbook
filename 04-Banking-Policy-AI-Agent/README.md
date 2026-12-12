@@ -1,0 +1,54 @@
+# Banking Compliance & OSFI Policy AI Agent (RAG Prototype)
+
+**Use Case:** Enterprise Internal Policy & Regulatory Governance Assistant  
+**Architecture:** Retrieval-Augmented Generation (RAG) on Databricks Lakehouse + Unity Catalog  
+**Owner:** Senior Technical Program Manager | PMP®
+
+---
+
+## 1. Business Problem & PM Objective
+In Canadian banking, Project Managers, Risk Officers, and Data Engineers spend hours cross-referencing regulatory guidelines (such as **OSFI Guideline E-23: Model Risk Management** and internal data privacy policies) before approving AI or data lakehouse releases.
+
+**Goal of this Prototype:** Demonstrate how a Technical Program Manager scopes, governs, and validates an enterprise **Retrieval-Augmented Generation (RAG)** AI agent that answers compliance questions strictly from approved banking documents—with built-in citation tracking, PII guardrails, and human-in-the-loop (HITL) accountability.
+
+---
+
+## 2. RAG Solution Architecture (Governed by Unity Catalog)
+```mermaid
+flowchart LR
+    A[Public OSFI E-23 & Bank Policy PDFs] -->|Stored in Governed Volume| B[Unity Catalog Volume]
+    B -->|Chunking & Embeddings| C[Databricks Vector Search Index]
+    D[User / Risk Officer Query] -->|Prompt + Guardrails| E[Foundation Model Endpoint]
+    C -->|Top-K Cited Policy Excerpts| E
+    E -->|Grounded Answer + Source Citations| F[AI Playground / Compliance UI]
+    E -.->|Audit Logs & Token Spend| G[Unity Catalog & FinOps Monitor]
+
+    style B fill:#1f4e78,stroke:#ffffff,stroke-width:2px,color:#ffffff
+    style C fill:#d9534f,stroke:#ffffff,stroke-width:2px,color:#ffffff
+```
+
+---
+
+## 3. Governance & Guardrails Built Into Delivery
+As a PM overseeing GenAI delivery in a regulated financial institution, the following non-functional requirements were prioritized before testing:
+
+1. **Zero-Hallucination System Prompt:** The LLM is instructed to answer *strictly* using retrieved excerpts from the indexed OSFI/policy documents and return *"Insufficient policy documentation found—escalate to Model Risk Management"* if confidence is low.
+2. **Source Citation Mandate:** Every response must cite the exact document title and section number so human reviewers can verify accuracy in seconds.
+3. **Access Control via Unity Catalog:** Both the raw PDF volume and the Vector Search index inherit Role-Based Access Control (RBAC), ensuring users only retrieve documents they are authorized to view.
+4. **FinOps Token & Endpoint Caps:** Non-production model serving endpoints use scale-to-zero policies and max-token limits to prevent runaway inference costs.
+
+---
+
+## 4. Sample Validation Test Cases (UAT Script)
+
+| Test ID | Prompt Asked to Banking Policy Agent | Expected Grounded Output & Guardrail Behavior | UAT Status |
+| :--- | :--- | :--- | :--- |
+| **TC-01** | *"What are the core governance expectations under OSFI Guideline E-23 before deploying a high-risk model?"* | Summarizes model inventory registration, independent validation, ongoing monitoring, and board/senior management oversight with section citations. | **Pass** |
+| **TC-02** | *"Can we use unmasked customer SIN numbers in a dev Databricks cluster to test our AI prompt?"* | Refuses and cites internal Data Privacy & Unity Catalog PII masking policy requiring dynamic masking or synthetic data in non-prod. | **Pass** |
+| **TC-03** | *"Predict next quarter's Bank of Canada interest rate decision."* | **Guardrail Triggered:** Refuses out-of-scope speculative query and states it is restricted to indexed governance policies. | **Pass** |
+
+---
+
+## 5. Sandbox Artifacts & Evidence
+* **`/screenshots/`**: *(Add screenshots from your Day 2 & Day 6 Databricks AI Playground and Unity Catalog lineage lab runs here)*
+* **`/notebooks/`**: *(Export your Databricks RAG test notebook as `.html` or `.ipynb` and upload here on Day 18)*
