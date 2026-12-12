@@ -14,14 +14,19 @@ Migrating legacy banking datasets (e.g., Commercial Lending, Retail Deposits, or
 Sprint & Timeline	Medallion Layer	Key Engineering & Governance Deliverables	Definition of Done (DoD) & Gate Sign-Off
 Sprint 1 (Weeks 1–2)
 	Foundation & Security	Provision Azure Databricks workspace (VNet-injected), ADLS Gen2 containers, Microsoft Entra ID RBAC groups, and Unity Catalog metastore in Canada Central.	InfoSec penetration/network boundary sign-off; cluster auto-termination & FinOps policies active.
+	
 Sprint 2 (Weeks 3–4)
 	Bronze Layer (Raw Ingestion)	Build automated ingestion pipelines (Lakeflow / Azure Data Factory) pulling raw tables from legacy on-prem SQL/mainframe into Delta Lake Bronze tables.	100% row-count reconciliation against source systems; automated schema drift alerts configured.
+	
 Sprint 3 (Weeks 5–6)
 	Silver Layer (Cleansing & Privacy)	Apply deduplication, null handling, standardization, and Unity Catalog column-level PII masking (SIN, account numbers, customer names).	Privacy Office verifies masked PII views; automated data lineage graph validated in Unity Catalog.
+	
 Sprint 4 (Weeks 7–8)
 	Silver Layer (Integration & QA)	Join customer, account, and transaction entities; implement automated data quality expectations (quarantine bad records without breaking pipelines).	Data Steward approves data quality thresholds (>99.8% accuracy); zero critical defects in UAT.
+	
 Sprint 5 (Weeks 9–10)
 	Gold Layer (Business & AI Ready)	Build aggregated, business-domain Gold star schemas for Power BI regulatory dashboards and feature tables for downstream AI/ML models.	Business Sponsor signs off on KPI calculations matching legacy regulatory reports.
+	
 Sprint 6 (Weeks 11–12)
 	Cutover & Hypercare	Parallel run comparison (Legacy vs. Gold), production cutover, SIEM audit log verification, and handover to L2 Data Ops support.	Formal Operational Readiness Review (ORR) & OSFI Governance Gate approval; legacy batch jobs decommissioned.
 
