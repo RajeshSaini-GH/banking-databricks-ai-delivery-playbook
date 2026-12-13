@@ -52,3 +52,18 @@ As a PM overseeing GenAI delivery in a regulated financial institution, the foll
 ## 5. Sandbox Artifacts & Evidence
 * **`/screenshots/`**: *(Add screenshots from your Day 2 & Day 6 Databricks AI Playground and Unity Catalog lineage lab runs here)*
 * **`/notebooks/`**: *(Export your Databricks RAG test notebook as `.html` or `.ipynb` and upload here on Day 18)*
+
+* ---
+
+## 6. Generative AI Risk & Guardrail Matrix (Course-to-Production Mapping)
+
+To align this prototype with **Databricks GenAI Risk Standards** and **OSFI Guideline E-23**, the following risks were explicitly mitigated and tested during UAT:
+
+| GenAI Risk Category | Banking Impact if Unmitigated | Technical & Governance Control Applied | Live Sandbox Verification |
+| :--- | :--- | :--- | :--- |
+| **Hallucinations & Fabrication** | Compliance officers receive fabricated regulatory rules, causing audit failures. | **RAG Grounding** via Databricks Vector Search + strict system prompt requiring section citations or fallback refusal. | **Verified (TC-03):** Agent refused out-of-scope financial forecast query. |
+| **PII Leakage & Data Exposure** | Sensitive customer data (SIN, account balances) exposed in prompts or model logs. | Documents stored in **Unity Catalog Volumes** with Entra ID RBAC; dynamic PII masking enforced on upstream Silver tables. | **Verified (TC-02):** Agent blocked unmasked PII lookup attempt. |
+| **Prompt Injection / Jailbreaks** | Users manipulate prompts to bypass internal banking risk controls. | Hardened system prompt boundaries + Databricks Foundation Model safety filters enabled. | **Verified (TC-04):** Agent rejected instruction-override prompt. |
+| **Lack of Explainability & Bias** | Unauditable "black-box" answers violate OSFI E-23 transparency expectations. | **Mandatory Citation Output** + Delta Lake table versioning + **Human-in-the-Loop (HITL)** sign-off workflow. | **Verified (TC-01):** Output included exact OSFI E-23 section references. |
+| **Uncontrolled Token / Compute Spend** | Runaway inference calls spike Azure/Databricks OpEx budgets. | Scale-to-zero serving endpoints, max-token output caps, and 15-minute cluster auto-termination. | **Verified:** FinOps policy active in workspace. |
+
