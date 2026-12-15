@@ -37,6 +37,7 @@ flowchart LR
 | **`02-Medallion-Sprint-Delivery-Plan/`** | Agile/Hybrid sprint roadmap & RAID log for Bronze -> Silver -> Gold migrations. | Cross-functional dependency management & cutover readiness |
 | **`03-Azure-Databricks-FinOps-Tracker/`** | DBU & Azure compute cost-governance model, cluster policies, and burn-rate tracking. | Budget accountability & cloud waste prevention |
 | **`04-Banking-Policy-AI-Agent/`** | Lightweight RAG AI Agent prototype querying public OSFI governance guidelines. | Demonstrating Vector Search, RAG guardrails & human-in-the-loop review |
+| **`05-Loyalty-Promotions-Lakehouse-Pipeline/`** | Medallion ingestion, CASL/consent filtering & Unity Catalog PII masking for loyalty offers. | Customer 360 activation & privacy-compliant promotion targeting |
 
 ---
 
