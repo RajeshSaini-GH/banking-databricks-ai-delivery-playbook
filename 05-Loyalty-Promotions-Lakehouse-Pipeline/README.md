@@ -48,3 +48,8 @@ flowchart LR
 * **Promotion Redemption Lift:** Track incremental spend and point redemption across targeted cohorts vs. holdout control groups.
 * **Privacy & Consent Integrity:** `100%` suppression of opted-out profiles prior to Gold layer promotion activation.
 * **Financial & Point Reconciliation:** `0.00%` variance between loyalty point liabilities and General Ledger posting records.
+
+### Live Databricks SQL & Visualization Proof
+![Loyalty Promotions SQL Output](./Gold-Loyalty-Promotions-SQL-Output_T.JPG)
+![Loyalty Promotions Chart](./Gold-Loyalty-Promotions-SQL-Output_V.JPG)
+
